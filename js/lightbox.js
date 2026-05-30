@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
     // ========================================= //
     // JS GLOBAL: LIGHTBOX (VISOR DE IMÁGENES)   //
@@ -82,8 +81,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Bloquea el scroll de la página de fondo cuando el menú está abierto
             if (navSidebar.classList.contains('active')) {
                 document.body.style.overflow = 'hidden';
+                document.documentElement.style.overflow = 'hidden';
             } else {
                 document.body.style.overflow = '';
+                document.documentElement.style.overflow = '';
             }
         };
 

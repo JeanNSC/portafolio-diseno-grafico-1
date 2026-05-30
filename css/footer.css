@@ -1,0 +1,133 @@
+/* ========================================= */
+/* SECCIÓN FOOTER EXACTO                     */
+/* ========================================= */
+.footer-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Evita cualquier barra de scroll accidental */
+}
+
+/* --- Contenedor Central --- */
+.footer-center-content {
+    position: relative;
+    z-index: 2; /* Se asegura de estar sobre las plantas */
+    text-align: center;
+    /* Subimos el texto ligeramente para que quede visualmente centrado 
+       respecto al espacio libre que dejan las plantas abajo */
+    transform: translateY(-10vh);
+}
+
+.footer-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 8rem;
+    font-weight: 700;
+    color: #111111;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -3px; /* Junta las letras un poco, como en tu diseño */
+}
+
+.footer-contact-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: -5px; 
+}
+
+.footer-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Movemos el avatar hacia la izquierda para que cruce la "Gr" */
+    transform: translateX(-15px);
+}
+
+.footer-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    color: #333333;
+    margin: 0;
+    font-weight: 500;
+    transform: translateX(-15px); /* Se mueve junto con el avatar */
+}
+
+/* ========================================= */
+/* ANIMACIÓN FLOTANTE (DELICADA)             */
+/* ========================================= */
+@keyframes flotarFooterSutil {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); } /* Sube solo 8px, casi imperceptible pero vivo */
+}
+
+/* --- Ilustración Base --- */
+.footer-floral {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0; /* Tiramos de la imagen hacia la derecha también */
+    margin: 0 auto; /* Esto centra la imagen automáticamente en el espacio disponible */
+    
+    width: 80%;
+    height: auto; /* Mantiene la proporción matemática exacta de tu PNG */
+    z-index: 1;
+    pointer-events: none; /* Hace que no interfiera si el usuario hace clic */
+    
+    /* Aplica la animación suave */
+    animation: flotarFooterSutil 6s ease-in-out infinite; 
+}
+
+/* ========================================= */
+/* AJUSTES RESPONSIVOS (MÓVILES)             */
+/* ========================================= */
+@media (max-width: 991px) {
+    .footer-title {
+        font-size: 6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-title {
+        font-size: 4rem;
+    }
+
+    .footer-avatar {
+        width: 45px;
+        height: 45px;
+    }
+
+    .footer-subtitle {
+        font-size: 1rem;
+    }
+
+    .footer-floral {
+        /* 1. Quitamos el posicionamiento de bottom-absoluto */
+        bottom: auto; 
+        width: 95%;
+        /* 2. Centramos la imagen de forma absoluta en el contenedor */
+        top: 50%;
+        left: 50%;
+        
+        /* 3. ¡IMPORTANTE! Cambiamos la animación por una específica para móvil.
+           Esta nueva animación se encarga de mantener el centrado (-50%, -50%)
+           mientras añade el efecto de flotar. */
+        animation: flotarFooterSutilMovil 6s ease-in-out infinite; 
+    }
+}
+
+/* NUEVOS KEYFRAMES PARA MÓVIL (Combina centrado + flotar) */
+@keyframes flotarFooterSutilMovil {
+    /* 0% y 100%: Mantenemos el centrado absoluto (-50% vertical y horizontal) */
+    0% { transform: translate(-50%, calc(-50% + 0px)); }
+    
+    /* 50%: Mantenemos el centrado horizontal (-50%) 
+       y añadimos el float vertical sutil del 50% (-6px) */
+    50% { transform: translate(-50%, calc(-50% - 6px)); } /* Sube 6px de su centro */
+    
+    100% { transform: translate(-50%, calc(-50% + 0px)); }
+}

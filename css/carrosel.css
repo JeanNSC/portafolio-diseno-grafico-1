@@ -1,0 +1,139 @@
+/* ========================================= */
+/* ESTILOS DE FLECHAS PARA EL CARRUSEL       */
+/* ========================================= */
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Ocultar flechas por defecto (en PC) */
+.carousel-arrow {
+    display: none; 
+}
+
+/* ======================================================= */
+/* CARRUSEL NATIVO PARA CELULARES (POSTERS Y GUERRY)       */
+/* ======================================================= */
+@media (max-width: 768px) {
+    
+    /* 1. Transformamos el contenedor en una fila horizontal deslizable */
+    .posters-masonry,
+    .guerry-gallery,
+    .guerry-mockups,
+    .masonry-gallery {
+        display: flex;
+        overflow-x: auto; /* Habilita el scroll horizontal */
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory; /* Activa el efecto "imán" del carrusel */
+        gap: 1rem; /* Espacio entre las imágenes */
+        padding-bottom: 2rem; /* Espacio extra abajo */
+        
+        /* Reseteamos las columnas de la versión de PC */
+        column-count: auto; 
+        
+        /* Ocultamos la barra de scroll fea para que se vea como app nativa */
+        -ms-overflow-style: none;  /* IE y Edge */
+        scrollbar-width: none;  /* Firefox */
+        -webkit-overflow-scrolling: touch; /* Deslizamiento suave en iPhone */
+    }
+
+    /* Ocultar scrollbar en Chrome, Safari y Opera */
+    .posters-masonry::-webkit-scrollbar,
+    .guerry-gallery::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* 2. Convertimos las imágenes en "Tarjetas" del carrusel */
+    .posters-masonry img,
+    .guerry-gallery img,
+    .masonry-gallery img {
+        /* flex: 0 0 85% hace que la imagen ocupe el 85% de la pantalla, 
+           así el usuario ve un "pedacito" de la siguiente foto y sabe que debe deslizar */
+        flex: 0 0 85%; 
+        scroll-snap-align: center; /* Efecto imán: centra la imagen al soltar el dedo */
+        margin-bottom: 0; /* Quitamos el margen inferior de la versión PC */
+        
+        /* Altura fija para que el carrusel se vea perfecto y uniforme */
+        height: 450px; 
+        object-fit: cover; /* Evita que las fotos se deformen */
+        border-radius: 8px; /* Bordes un poco más redondeados para estilo app */
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Sombrita para separarlas del fondo */
+    }
+
+    .carousel-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%); /* Centrado vertical perfecto */
+        z-index: 10;
+        
+        width: 40px;
+        height: 40px;
+        background-color: rgba(0, 0, 0, 0.4); /* Fondo oscuro semitransparente */
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        cursor: pointer;
+        backdrop-filter: blur(4px); /* Efecto cristal moderno */
+        transition: background-color 0.3s ease;
+    }
+
+    /* Posición a los lados */
+    .carousel-arrow.prev {
+        left: 10px;
+    }
+
+    .carousel-arrow.next {
+        right: 10px;
+    }
+
+    /* Efecto al tocar la flecha en la pantalla */
+    .carousel-arrow:active {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    /* Ajuste específico para que las columnas de mockups funcionen como "slides" */
+    .guerry-mockups .guerry-col {
+        flex: 0 0 85%; /* Cada slide ocupa el 85% del ancho */
+        scroll-snap-align: center;
+        height: 500px; /* Altura del carrusel en móvil */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .guerry-mockups img {
+        height: 50%; /* Cada imagen toma la mitad del slide */
+        width: 100%;
+        object-fit: cover;
+    }
+
+    /* 1. Activamos el carrusel en la fila */
+    .ilu-group-carousel {
+        display: flex !important; /* Forzamos flex horizontal en lugar de row */
+        flex-wrap: nowrap; /* Evitamos que las columnas se bajen */
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding-bottom: 2rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .ilu-group-carousel::-webkit-scrollbar { display: none; }
+
+    /* 2. Hacemos que cada COLUMNA sea un Slide */
+    .ilu-group-carousel > div {
+        flex: 0 0 85%; /* Cada grupo de imágenes ocupa el 85% del ancho */
+        scroll-snap-align: center;
+    }
+
+    /* 3. Aseguramos que las imágenes dentro mantengan su estilo de apilado vertical */
+    .ilu-group-carousel img {
+        width: 100%;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+}

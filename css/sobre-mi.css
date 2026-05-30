@@ -1,0 +1,155 @@
+.about-section {
+    font-family: 'Poppins', sans-serif;
+    color: #1a1a1a;
+}
+
+/* Letra vertical "Holaaa!" */
+.banner-container {
+    height: 320px;
+    gap: 15px;
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Contenedor naranja del avatar */
+.orange-banner {
+    background-color: #f6b761; /* Color extraído de la imagen */
+    width: 160px;
+    height: 100%;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    position: relative;
+}
+
+/* Posicionamiento del avatar (Necesita fondo transparente) */
+.avatar-img {
+    width: 220px; 
+    bottom: 10px;
+    left: -30px;
+    z-index: 2;
+    position: absolute;
+}
+
+/* Ajustes de párrafos y listas */
+.bio-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.contact-list li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Color y tamaño de los iconos de contacto */
+.contact-list i {
+    width: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* Ajustes de iconos de Adobe */
+.software-icons .badge {
+    font-family: Arial, sans-serif; 
+}
+
+.watermark-title {
+    letter-spacing: -1px;
+}
+
+/* ========================================= */
+/* AJUSTES PARA DISPOSITIVOS MÓVILES         */
+/* ========================================= */
+@media (max-width: 991px) {
+    .about-section {
+        padding-top: 2rem !important;
+        /* NUEVO: Espaciado lateral para que el contenido no toque los bordes */
+        padding-left: 1.5rem !important; 
+        padding-right: 1.5rem !important;
+    }
+
+    /* Mantenemos centrado el bloque del Avatar */
+    .banner-container {
+        display: flex !important;
+        justify-content: center;
+        align-items: flex-end; 
+        height: 280px; 
+        margin: 0 auto 2.5rem auto;
+        width: fit-content; 
+    }
+    
+    .orange-banner {
+        height: 100%; 
+        width: 140px;
+    }
+    
+    .vertical-text {
+        font-size: 2.8rem;
+        line-height: 1;
+        margin: 0 !important;
+        padding-bottom: 10px !important; 
+    }
+
+    .avatar-img {
+        width: 190px;
+        left: -25px;
+        bottom: 10px;
+    }
+    
+    .author-name {
+        text-align: left !important;
+        margin-top: 2.5rem !important; 
+    }
+
+    /* Todos los subtítulos H3 y párrafos a la izquierda */
+    .about-section h3,
+    .about-section p,
+    .bio-text {
+        text-align: left !important;
+    }
+
+    /* Aseguramos que el título "Sobre Mi" de la parte superior siga centrado */
+    .text-center.d-block.d-lg-none h2 {
+        text-align: center !important;
+    }
+
+    /* Alineamos la lista de contacto al inicio (izquierda) */
+    .contact-list li {
+        justify-content: flex-start !important;
+    }
+
+    /* Alineamos los íconos de software al inicio (izquierda) */
+    .software-icons {
+        justify-content: flex-start !important;
+    }
+
+    /* Alineamos los idiomas al inicio (izquierda) */
+    .d-flex.gap-5 {
+        justify-content: flex-start !important;
+        gap: 2.5rem !important;
+        flex-wrap: wrap;
+    }
+    /* ----------------------------------------------------------- */
+    
+    .watermark-title {
+        font-size: 3.5rem;
+    }
+    
+    /* Espaciado entre bloques de información para lectura cómoda */
+    .col-lg-4 > div {
+        margin-bottom: 3rem;
+    }
+    
+    .col-lg-4 > div:last-child {
+        margin-bottom: 1rem;
+    }
+}
